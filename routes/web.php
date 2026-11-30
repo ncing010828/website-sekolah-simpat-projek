@@ -1,12 +1,19 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\DashboardGuruController;
 use App\Http\Controllers\Auth\RegistrasiSiswaController;
 use App\Http\Controllers\Auth\LoginController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// LANDING PAGE
+Route::get('/', [LandingController::class, 'index']);
+
+// TESTIMONIAL
+Route::post('/testimonials', [TestimonialController::class, 'store'])
+    ->name('testimonials.store');
 
 // LOGIN
 Route::get('/login', [LoginController::class, 'showLogin'])
@@ -35,9 +42,8 @@ Route::get('/admin/dashboard', function () {
 })->name('admin.dashboard');
 
 // DASHBOARD GURU
-Route::get('/guru/dashboard', function () {
-    return 'Dashboard Guru SIMPATI';
-})->name('guru.dashboard');
+Route::get('/guru/dashboard', [DashboardGuruController::class, 'index'])
+    ->name('guru.dashboard');
 
 // DASHBOARD SISWA
 Route::get('/siswa/dashboard', function () {
