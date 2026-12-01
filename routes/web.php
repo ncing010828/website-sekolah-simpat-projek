@@ -58,3 +58,9 @@ Route::get('/guru/siswa-bimbingan', [SiswaBimbinganController::class, 'index'])
 //DETAIL SISWA
 Route::get('/guru/detail-siswa/{id}', [DetailSiswaController::class, 'index'])
     ->name('guru.detail-siswa');
+
+Route::view('/guru/jurnal-harian', 'guru.jurnal-harian')
+    ->name('guru.jurnal-harian');
+
+Route::view('/guru/kunjungan-industri', 'guru.kunjungan-industri')
+    ->name('guru.kunjungan-industri');
