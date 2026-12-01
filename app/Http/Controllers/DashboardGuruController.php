@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class DashboardGuruController extends Controller
 {
     public function index()
     {
+        $guru = auth()->user()->guru;
+
         $stats = [
-            'jumlah_siswa' => 32,
+            'jumlah_siswa' => $guru ? $guru->siswas()->count() : 0,
             'jurnal_perlu_ditinjau' => 6,
         ];
 
@@ -34,38 +34,16 @@ class DashboardGuruController extends Controller
             ],
         ];
 
-        $students = [
-            [
-                'name' => 'Nurul Aminah',
-                'class' => 'XII RPL',
-                'nisn' => '0058291042',
-                'company' => 'PT Aman Makmur',
-            ],
-            [
-                'name' => 'Ahmad Fauzi',
-                'class' => 'XII RPL',
-                'nisn' => '0081234567',
-                'company' => 'CV. Digital Solusi',
-            ],
-            [
-                'name' => 'Muhammad Rizky',
-                'class' => 'XII TKJ',
-                'nisn' => '0087654321',
-                'company' => 'CV. Digital Solusi',
-            ],
-            [
-                'name' => 'Muhammad Rizky',
-                'class' => 'XII TKJ',
-                'nisn' => '0087654321',
-                'company' => 'CV. Digital Solusi',
-            ],
-            [
-                'name' => 'Muhammad Rizky',
-                'class' => 'XII TKJ',
-                'nisn' => '0087654321',
-                'company' => 'CV. Digital Solusi',
-            ],
-        ];
+        $students = $guru
+            ? $guru->siswas()->get()->map(function ($siswa) {
+                return [
+                    'name' => $siswa->nama,
+                    'class' => $siswa->kelas,
+                    'nisn' => $siswa->nisn,
+                    'company' => '-',
+                ];
+            })->toArray()
+            : [];
 
         return view('guru.dashboard', compact(
             'stats',

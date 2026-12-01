@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -7,6 +6,8 @@ use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\DashboardGuruController;
 use App\Http\Controllers\Auth\RegistrasiSiswaController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\SiswaBimbinganController;
+use App\Http\Controllers\DetailSiswaController;
 
 // LANDING PAGE
 Route::get('/', [LandingController::class, 'index']);
@@ -49,3 +50,11 @@ Route::get('/guru/dashboard', [DashboardGuruController::class, 'index'])
 Route::get('/siswa/dashboard', function () {
     return 'Dashboard Siswa SIMPATI';
 })->name('siswa.dashboard');
+
+// SISWA BIMBINGAN
+Route::get('/guru/siswa-bimbingan', [SiswaBimbinganController::class, 'index'])
+    ->name('guru.siswa-bimbingan');
+
+//DETAIL SISWA
+Route::get('/guru/detail-siswa/{id}', [DetailSiswaController::class, 'index'])
+    ->name('guru.detail-siswa');

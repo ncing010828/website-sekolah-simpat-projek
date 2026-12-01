@@ -9,16 +9,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
+            $table->enum('role', ['admin', 'guru', 'siswa'])
+                ->default('siswa');
+
             $table->enum('status', ['pending', 'approved', 'rejected'])
-                  ->default('approved')
-                  ->after('role');
+                ->default('approved');
         });
     }
 
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('status');
+            $table->dropColumn(['role', 'status']);
         });
     }
 };
