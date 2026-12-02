@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class User extends Authenticatable
 {
@@ -12,13 +14,13 @@ class User extends Authenticatable
 
     protected $table = 'users';
 
-   protected $fillable = [
-    'name',
-    'email',
-    'password',
-    'role',
-    'status'
-];
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role',
+        'status',
+    ];
 
     protected $hidden = [
         'password',
@@ -33,9 +35,24 @@ class User extends Authenticatable
         ];
     }
 
-    // Relasi ke tabel siswas
-    public function siswa()
+    // Relasi ke tabel Siswa
+    public function siswa(): HasOne
     {
         return $this->hasOne(Siswa::class);
+    }
+
+    // Relasi ke tabel Notifikasi
+    public function notifikasis(): HasMany
+    {
+        return $this->hasMany(Notifikasi::class);
+    }
+
+    // Relasi ke riwayat penugasan Guru Pembimbing
+    public function pembimbingPerusahaans(): HasMany
+    {
+        return $this->hasMany(
+            PembimbingPerusahaan::class,
+            'guru_user_id'
+        );
     }
 }
