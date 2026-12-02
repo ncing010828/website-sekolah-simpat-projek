@@ -13,29 +13,13 @@
 
     <div class="ml-[220px] min-h-screen">
 
-        <!-- HEADER -->
-        <header class="flex h-[65px] items-center justify-between border-b border-gray-100 bg-white px-7">
-            <span class="text-xs font-medium text-[#132133]">
-                Guru Pembimbing PKL
-            </span>
+        {{-- TOPBAR --}}
+        <x-guru.topbar />
 
-            <button class="relative text-gray-500">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="h-[18px] w-[18px]"
-                     fill="none" viewBox="0 0 24 24"
-                     stroke="currentColor" stroke-width="1.7">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
-                </svg>
-                <span class="absolute -right-0.5 top-0 h-2 w-2 rounded-full bg-[#FFC107]"></span>
-            </button>
-        </header>
-
-
-        <!-- CONTENT -->
+        {{-- CONTENT --}}
         <main class="px-7 py-7">
 
-            <!-- TITLE -->
+            {{-- TITLE --}}
             <div class="mb-5">
                 <h1 class="text-[20px] font-semibold text-[#132133]">
                     Jurnal Harian
@@ -46,22 +30,19 @@
                 </p>
             </div>
 
-
-            <!-- STATISTICS -->
+            {{-- STATISTICS --}}
             <div class="mb-5 grid grid-cols-1 gap-4 md:grid-cols-3">
 
-                <!-- TOTAL JURNAL -->
+                {{-- TOTAL JURNAL --}}
                 <div class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
                     <div class="flex items-start justify-between">
                         <div>
                             <p class="text-xs font-medium text-gray-500">
                                 TOTAL JURNAL
                             </p>
-
                             <h2 class="mt-2 text-xl font-semibold text-[#132133]">
                                 160
                             </h2>
-
                             <p class="mt-1 text-xs text-gray-400">
                                 Seluruh jurnal
                             </p>
@@ -78,19 +59,16 @@
                     </div>
                 </div>
 
-
-                <!-- WAITING -->
+                {{-- WAITING --}}
                 <div class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
                     <div class="flex items-start justify-between">
                         <div>
                             <p class="text-xs font-medium text-gray-500">
                                 MENUNGGU DITINJAU
                             </p>
-
                             <h2 class="mt-2 text-xl font-semibold text-[#132133]">
                                 32
                             </h2>
-
                             <p class="mt-1 text-xs text-gray-400">
                                 Jurnal menunggu ditinjau
                             </p>
@@ -107,19 +85,16 @@
                     </div>
                 </div>
 
-
-                <!-- APPROVED -->
+                {{-- APPROVED --}}
                 <div class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
                     <div class="flex items-start justify-between">
                         <div>
                             <p class="text-xs font-medium text-gray-500">
                                 DISETUJUI
                             </p>
-
                             <h2 class="mt-2 text-xl font-semibold text-[#132133]">
                                 128
                             </h2>
-
                             <p class="mt-1 text-xs text-gray-400">
                                 Jurnal telah disetujui
                             </p>
@@ -138,8 +113,7 @@
 
             </div>
 
-
-            <!-- SEARCH -->
+            {{-- SEARCH --}}
             <div class="mb-4 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
                 <div class="relative">
                     <svg class="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400"
@@ -158,8 +132,7 @@
                 </div>
             </div>
 
-
-            <!-- TABLE -->
+            {{-- TABLE --}}
             <div class="overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm">
 
                 <div class="overflow-x-auto">
@@ -167,33 +140,13 @@
 
                         <thead>
                             <tr class="bg-[#132133] text-white">
-                                <th class="w-[40px] px-2 py-3 text-center font-medium">
-                                    No.
-                                </th>
-
-                                <th class="px-3 py-3 text-left font-medium">
-                                    Nama Siswa
-                                </th>
-
-                                <th class="w-[100px] px-3 py-3 text-left font-medium">
-                                    Kelas
-                                </th>
-
-                                <th class="w-[130px] px-3 py-3 text-left font-medium">
-                                    Jurnal Terbaru
-                                </th>
-
-                                <th class="w-[100px] px-3 py-3 text-center font-medium">
-                                    Total Jurnal
-                                </th>
-
-                                <th class="w-[140px] px-3 py-3 text-center font-medium">
-                                    Status Terakhir
-                                </th>
-
-                                <th class="w-[80px] px-2 py-3 text-center font-medium">
-                                    Aksi
-                                </th>
+                                <th class="w-[40px] px-2 py-3 text-center font-medium">No.</th>
+                                <th class="px-3 py-3 text-left font-medium">Nama Siswa</th>
+                                <th class="w-[100px] px-3 py-3 text-left font-medium">Kelas</th>
+                                <th class="w-[130px] px-3 py-3 text-left font-medium">Jurnal Terbaru</th>
+                                <th class="w-[100px] px-3 py-3 text-center font-medium">Total Jurnal</th>
+                                <th class="w-[140px] px-3 py-3 text-center font-medium">Status Terakhir</th>
+                                <th class="w-[80px] px-2 py-3 text-center font-medium">Aksi</th>
                             </tr>
                         </thead>
 
@@ -265,8 +218,7 @@
                     </table>
                 </div>
 
-
-                <!-- TABLE FOOTER -->
+                {{-- TABLE FOOTER --}}
                 <div class="flex flex-col items-center justify-between gap-3 border-t border-gray-100 px-4 py-3 sm:flex-row">
 
                     <p class="text-[10px] text-gray-400" id="infoTabel">
@@ -313,8 +265,7 @@
         </main>
     </div>
 
-
-    <!-- SEARCH -->
+    {{-- SEARCH SCRIPT --}}
     <script>
         const searchInput = document.getElementById('searchJurnal');
         const rows = document.querySelectorAll('.jurnal-row');

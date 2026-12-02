@@ -16,28 +16,10 @@
     <x-guru.sidebar active="dashboard" />
 
     {{-- MAIN --}}
-    <main class="ml-[220px] min-h-screen">
+<main class="ml-[220px] min-h-screen">
 
-        {{-- HEADER --}}
-        <header class="flex h-[65px] items-center justify-between border-b border-gray-100 bg-white px-6">
-
-            <h1 class="text-[13px] font-medium text-[#132133]">
-                Guru Pembimbing PKL
-            </h1>
-
-            <a href="/guru/notifikasi"
-               class="relative flex h-8 w-8 items-center justify-center text-gray-500 hover:text-[#132133]">
-
-                <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                    <path d="M10 21h4"/>
-                </svg>
-
-                <span class="absolute right-[8px] top-[5px] h-[5px] w-[5px] rounded-full bg-[#FFC107]"></span>
-
-            </a>
-
-        </header>
+    {{-- TOPBAR --}}
+    <x-guru.topbar />
 
 
         {{-- DASHBOARD CONTENT --}}

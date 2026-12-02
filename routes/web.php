@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\RegistrasiSiswaController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\SiswaBimbinganController;
 use App\Http\Controllers\DetailSiswaController;
+use App\Http\Controllers\KunjunganIndustriController;
 
 // LANDING PAGE
 Route::get('/', [LandingController::class, 'index']);
@@ -55,12 +56,38 @@ Route::get('/siswa/dashboard', function () {
 Route::get('/guru/siswa-bimbingan', [SiswaBimbinganController::class, 'index'])
     ->name('guru.siswa-bimbingan');
 
-//DETAIL SISWA
+// DETAIL SISWA
 Route::get('/guru/detail-siswa/{id}', [DetailSiswaController::class, 'index'])
     ->name('guru.detail-siswa');
 
+// JURNAL HARIAN
 Route::view('/guru/jurnal-harian', 'guru.jurnal-harian')
     ->name('guru.jurnal-harian');
 
-Route::view('/guru/kunjungan-industri', 'guru.kunjungan-industri')
+// KUNJUNGAN INDUSTRI
+Route::get('/guru/kunjungan-industri', [KunjunganIndustriController::class, 'index'])
     ->name('guru.kunjungan-industri');
+
+Route::post('/guru/kunjungan-industri', [KunjunganIndustriController::class, 'store'])
+    ->name('guru.kunjungan-industri.store');
+
+Route::get('/guru/kunjungan-industri/{kunjunganIndustri}', [KunjunganIndustriController::class, 'show'])
+    ->name('guru.kunjungan-industri.detail');
+
+Route::get('/guru/kunjungan-industri/{kunjunganIndustri}/edit', [KunjunganIndustriController::class, 'edit'])
+    ->name('guru.kunjungan-industri.edit');
+
+Route::put('/guru/kunjungan-industri/{kunjunganIndustri}', [KunjunganIndustriController::class, 'update'])
+    ->name('guru.kunjungan-industri.update');
+
+Route::get('/guru/penilaian', function () {
+    return view('guru.penilaian');
+})->name('guru.penilaian');
+
+Route::get('/guru/notifikasi', function () {
+    return view('guru.notifikasi');
+})->name('guru.notifikasi');
+
+Route::get('/guru/profil', function () {
+    return view('guru.profil');
+})->name('guru.profil');

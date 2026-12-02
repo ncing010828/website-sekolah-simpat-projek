@@ -6,7 +6,13 @@ class DashboardGuruController extends Controller
 {
     public function index()
     {
-        $guru = auth()->user()->guru;
+        $user = auth()->user();
+
+        if (!$user) {
+            return redirect('/login');
+        }
+
+        $guru = $user->guru;
 
         $stats = [
             'jumlah_siswa' => $guru ? $guru->siswas()->count() : 0,

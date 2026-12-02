@@ -7,33 +7,22 @@
     <title>Siswa Bimbingan | SIMPATI</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body class="bg-gray-50 font-sans text-[#132133]">
 
+    {{-- SIDEBAR --}}
     <x-guru.sidebar active="siswa" />
 
+    {{-- MAIN CONTENT --}}
     <div class="ml-[220px] min-h-screen">
 
-        <!-- HEADER -->
-        <header class="flex h-[65px] items-center justify-between border-b border-gray-100 bg-white px-7">
-            <span class="text-xs font-medium text-[#132133]">
-                Guru Pembimbing PKL
-            </span>
+        {{-- TOPBAR --}}
+        <x-guru.topbar />
 
-            <button class="text-gray-500">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="h-[18px] w-[18px]"
-                     fill="none" viewBox="0 0 24 24"
-                     stroke="currentColor" stroke-width="1.7">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="M15 17h5l-1.5-1.5V11a4.5 4.5 0 00-9 0v4.5L8 17h5m2 0v1a2 2 0 01-4 0v-1"/>
-                </svg>
-            </button>
-        </header>
-
-        <!-- CONTENT -->
+        {{-- CONTENT --}}
         <main class="px-7 py-7">
 
-            <!-- TITLE -->
+            {{-- TITLE --}}
             <div class="mb-5">
                 <h1 class="text-[20px] font-semibold text-[#132133]">
                     Siswa Bimbingan
@@ -44,7 +33,7 @@
                 </p>
             </div>
 
-            <!-- SEARCH -->
+            {{-- SEARCH --}}
             <div class="mb-4">
                 <div class="relative">
                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -63,7 +52,7 @@
                 </div>
             </div>
 
-            <!-- TABLE -->
+            {{-- TABLE --}}
             <div class="overflow-x-auto rounded-md border border-gray-200 bg-white">
                 <table class="w-full border-collapse text-[11px]">
 
@@ -123,7 +112,7 @@
                 </table>
             </div>
 
-            <!-- PAGINATION -->
+            {{-- PAGINATION --}}
             <div class="flex items-center justify-end gap-1.5 py-3">
 
                 <span class="mr-3 text-[10px] text-gray-400">

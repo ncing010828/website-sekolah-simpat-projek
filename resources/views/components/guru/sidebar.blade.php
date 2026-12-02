@@ -21,7 +21,7 @@
 
         <div>
             <p class="text-[13px] font-semibold leading-tight">SIMPATI</p>
-            <p class="text-[8px] text-[#FFC107]">PORTAL SISWA PKL</p>
+            <p class="text-[8px] text-[#FFC107]">PORTAL GURU PKL</p>
         </div>
     </div>
 
