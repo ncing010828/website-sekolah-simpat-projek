@@ -153,9 +153,11 @@
         </a>
 
         {{-- Jurnal Harian --}}
-        <a href="#">
-            <i class="fa-solid fa-book"></i> Jurnal Harian
-        </a>
+<a href="{{ route('siswa.jurnal.index') }}"
+   class="{{ request()->routeIs('siswa.jurnal.*') ? 'active' : '' }}">
+    <i class="fas fa-book"></i>
+    <span>Jurnal Harian</span>
+</a>
 
         {{-- Kunjungan Industri --}}
         <a href="#">

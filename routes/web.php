@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -10,11 +11,13 @@ use App\Http\Controllers\Admin\SiswaController;
 use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\PerusahaanController;
 use App\Http\Controllers\Admin\PengajuanPerusahaanController;
+use App\Http\Controllers\Admin\PengajuanPklController as AdminPengajuanPklController;
 
+use App\Http\Controllers\Siswa\DashboardController as SiswaDashboardController;
 use App\Http\Controllers\Siswa\PerusahaanController as SiswaPerusahaanController;
 use App\Http\Controllers\Siswa\PengajuanPerusahaanController as SiswaPengajuanPerusahaanController;
 use App\Http\Controllers\Siswa\PengajuanPklController;
-use App\Http\Controllers\Admin\PengajuanPklController as AdminPengajuanPklController;
+use App\Http\Controllers\Siswa\JurnalHarianController;
 
 
 // ==============================
@@ -153,9 +156,8 @@ Route::get('/guru/dashboard', function () {
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/siswa/dashboard', function () {
-        return view('siswa.dashboard');
-    })->name('siswa.dashboard');
+    Route::get('/siswa/dashboard', [SiswaDashboardController::class, 'index'])
+        ->name('siswa.dashboard');
 
 
     // ==============================
@@ -184,28 +186,45 @@ Route::middleware('auth')->group(function () {
     // PENGAJUAN PKL SISWA
     // ==============================
 
-    // Halaman riwayat pengajuan PKL
     Route::get('/siswa/pengajuan-pkl', [PengajuanPklController::class, 'index'])
         ->name('siswa.pengajuan-pkl.index');
 
-    // Formulir edit pengajuan PKL
     Route::get('/siswa/pengajuan-pkl/{pengajuanPkl}/edit', [PengajuanPklController::class, 'edit'])
         ->name('siswa.pengajuan-pkl.edit');
 
-    // Proses update pengajuan PKL
     Route::put('/siswa/pengajuan-pkl/{pengajuanPkl}', [PengajuanPklController::class, 'update'])
         ->name('siswa.pengajuan-pkl.update');
 
-    // Detail pengajuan PKL
     Route::get('/siswa/pengajuan-pkl/{pengajuanPkl}', [PengajuanPklController::class, 'show'])
         ->name('siswa.pengajuan-pkl.show');
 
-    // Formulir pengajuan PKL
     Route::get('/siswa/perusahaan/{perusahaan}/pengajuan-pkl', [PengajuanPklController::class, 'create'])
         ->name('siswa.pengajuan-pkl.create');
 
-    // Proses menyimpan pengajuan PKL
     Route::post('/siswa/perusahaan/{perusahaan}/pengajuan-pkl', [PengajuanPklController::class, 'store'])
         ->name('siswa.pengajuan-pkl.store');
+
+
+    // ==============================
+    // JURNAL HARIAN SISWA
+    // ==============================
+
+    Route::get('/siswa/jurnal-harian', [JurnalHarianController::class, 'index'])
+        ->name('siswa.jurnal.index');
+
+    Route::get('/siswa/jurnal-harian/tambah', [JurnalHarianController::class, 'create'])
+        ->name('siswa.jurnal.create');
+
+    Route::post('/siswa/jurnal-harian', [JurnalHarianController::class, 'store'])
+        ->name('siswa.jurnal.store');
+
+    Route::get('/siswa/jurnal-harian/{jurnal}', [JurnalHarianController::class, 'show'])
+        ->name('siswa.jurnal.show');
+
+    Route::get('/siswa/jurnal-harian/{jurnal}/edit', [JurnalHarianController::class, 'edit'])
+        ->name('siswa.jurnal.edit');
+
+    Route::put('/siswa/jurnal-harian/{jurnal}', [JurnalHarianController::class, 'update'])
+        ->name('siswa.jurnal.update');
 
 });
