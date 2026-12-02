@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Notifikasi extends Model
 {
+    protected $table = 'notifikasis';
+
     protected $fillable = [
         'user_id',
         'judul',
@@ -25,3 +27,4 @@ class Notifikasi extends Model
         return $this->belongsTo(User::class);
     }
 }
+

@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PenempatanPkl extends Model
 {
+    protected $table = 'penempatan_pkls';
+
     protected $fillable = [
         'pengajuan_id',
         'nama_pembimbing_industri',
@@ -17,7 +19,7 @@ class PenempatanPkl extends Model
 
     public function pengajuan(): BelongsTo
     {
-        return $this->belongsTo(PengajuanPkl::class);
+        return $this->belongsTo(PengajuanPkl::class, 'pengajuan_id');
     }
 
     public function jurnalHarians(): HasMany

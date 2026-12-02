@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class JurnalHarian extends Model
 {
+    protected $table = 'jurnal_harians';
+
     protected $fillable = [
         'penempatan_id',
         'tanggal',
@@ -18,6 +20,10 @@ class JurnalHarian extends Model
         'deskripsi',
         'status',
         'catatan_guru',
+    ];
+
+    protected $casts = [
+        'tanggal' => 'date',
     ];
 
     public function penempatan(): BelongsTo

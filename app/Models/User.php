@@ -38,18 +38,30 @@ class User extends Authenticatable
         ];
     }
 
+    // Relasi ke tabel Guru
     public function guru(): HasOne
     {
         return $this->hasOne(Guru::class);
     }
 
+    // Relasi ke tabel Siswa
     public function siswa(): HasOne
     {
         return $this->hasOne(Siswa::class);
     }
 
+    // Relasi ke tabel Notifikasi
     public function notifikasis(): HasMany
     {
         return $this->hasMany(Notifikasi::class);
+    }
+
+    // Relasi ke riwayat penugasan Guru Pembimbing
+    public function pembimbingPerusahaans(): HasMany
+    {
+        return $this->hasMany(
+            PembimbingPerusahaan::class,
+            'guru_user_id'
+        );
     }
 }
