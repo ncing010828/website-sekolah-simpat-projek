@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\PerusahaanController;
 use App\Http\Controllers\Admin\PengajuanPerusahaanController;
 use App\Http\Controllers\Admin\PengajuanPklController as AdminPengajuanPklController;
+use App\Http\Controllers\Admin\PresensiController as AdminPresensiController;
 
 use App\Http\Controllers\Siswa\DashboardController as SiswaDashboardController;
 use App\Http\Controllers\Siswa\PerusahaanController as SiswaPerusahaanController;
@@ -143,6 +144,17 @@ Route::post('/admin/pengajuan-pkl/{pengajuanPkl}/revisi', [AdminPengajuanPklCont
 
 
 // ==============================
+// REKAP PRESENSI PKL ADMIN
+// ==============================
+
+Route::get('/admin/presensi', [AdminPresensiController::class, 'index'])
+    ->name('admin.presensi.index');
+
+Route::get('/admin/presensi/{id}', [AdminPresensiController::class, 'show'])
+    ->name('admin.presensi.show');
+
+
+// ==============================
 // DASHBOARD GURU
 // ==============================
 
@@ -227,6 +239,7 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/siswa/jurnal-harian/{jurnal}', [JurnalHarianController::class, 'update'])
         ->name('siswa.jurnal.update');
+
 
     // ==============================
     // PRESENSI PKL SISWA

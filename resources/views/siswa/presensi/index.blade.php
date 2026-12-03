@@ -26,6 +26,29 @@
         font-size: 14px;
     }
 
+    .btn-kembali {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: #fff;
+        color: #172b4d;
+        border: 1px solid #e5eaf1;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s ease;
+        margin-bottom: 20px;
+    }
+
+    .btn-kembali:hover {
+        background: #172b4d;
+        color: #fff;
+        border-color: #172b4d;
+        transform: translateX(-2px);
+    }
+
     .presensi-card {
         background: #fff;
         border: 1px solid #edf0f5;
@@ -386,6 +409,12 @@
 </style>
 
 <div class="container-fluid py-4 presensi-page">
+
+    {{-- TOMBOL KEMBALI --}}
+    <a href="{{ route('siswa.dashboard') }}" class="btn-kembali">
+        <i class="fa-solid fa-arrow-left"></i>
+        Kembali ke Dashboard
+    </a>
 
     {{-- HEADER --}}
     <div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
@@ -757,7 +786,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const formPresensi = document.getElementById('formPresensi');
 
-    // Halaman tetap aman ketika presensi hari ini sudah tercatat.
     if (!formPresensi) {
         return;
     }
@@ -780,7 +808,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return selected ? selected.value : '';
     }
 
-    // Mengatur tampilan form berdasarkan status.
     function aturForm() {
         const status = statusTerpilih();
         const hadir = status === 'hadir';
@@ -803,7 +830,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Mengatur kewajiban keterangan.
     function aturKeterangan() {
         const status = statusTerpilih();
         const wajib = status === 'izin' || status === 'sakit';
@@ -834,7 +860,6 @@ document.addEventListener('DOMContentLoaded', function () {
     aturForm();
     aturKeterangan();
 
-    // Preview foto sebelum dikirim.
     if (foto) {
         foto.addEventListener('change', function () {
             const file = this.files[0];
@@ -863,7 +888,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Mengambil lokasi GPS.
     if (ambilLokasi) {
         ambilLokasi.addEventListener('click', function () {
 
@@ -919,7 +943,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Validasi sebelum formulir dikirim.
     formPresensi.addEventListener('submit', function (event) {
 
         const status = statusTerpilih();
