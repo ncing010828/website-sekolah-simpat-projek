@@ -94,11 +94,14 @@
 
     </nav>
 
-    {{-- KELUAR --}}
-    <div class="shrink-0 border-t border-white/10 px-2.5 py-3">
+{{-- KELUAR --}}
+<div class="shrink-0 border-t border-white/10 px-2.5 py-3">
 
-        <a href="#"
-           class="flex h-[38px] items-center gap-3 px-3 text-[#E58B91] transition hover:bg-white/5">
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+
+        <button type="submit"
+            class="flex h-[38px] w-full items-center gap-3 rounded-lg px-3 text-left text-[#E58B91] transition hover:bg-white/5">
 
             <svg class="h-[15px] w-[15px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10 17l5-5-5-5"/>
@@ -108,8 +111,9 @@
 
             <span class="text-[12px]">Keluar</span>
 
-        </a>
+        </button>
+    </form>
 
-    </div>
+</div>
 
 </aside>

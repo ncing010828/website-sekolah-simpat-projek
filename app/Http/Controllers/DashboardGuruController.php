@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\JurnalHarian;
+
 class DashboardGuruController extends Controller
 {
     public function index()
@@ -14,41 +16,63 @@ class DashboardGuruController extends Controller
 
         $guru = $user->guru;
 
+        // Ambil ID siswa yang dibimbing guru
+        $studentIds = $guru
+            ? $guru->siswas()->pluck('siswas.id')
+            : collect();
+
+        // Hitung jurnal dengan status menunggu
+        $jurnalPerluDitinjau = $studentIds->isNotEmpty()
+            ? JurnalHarian::where('status', 'menunggu')
+                ->whereHas('penempatan.pengajuan', function ($query) use ($studentIds) {
+                    $query->whereIn('siswa_id', $studentIds);
+                })
+                ->count()
+            : 0;
+
+        // Statistik dashboard
         $stats = [
-            'jumlah_siswa' => $guru ? $guru->siswas()->count() : 0,
-            'jurnal_perlu_ditinjau' => 6,
+            'jumlah_siswa' => $studentIds->count(),
+            'jurnal_perlu_ditinjau' => $jurnalPerluDitinjau,
         ];
 
-        $notifications = [
-            [
-                'title' => 'Jurnal Harian Terbaru',
-                'desc' => 'Siswa Nurul Aminah telah mengunggah jurnal harian terbaru. Silakan periksa aktivitas PKL siswa.',
-                'time' => '25 Menit yang lalu',
-                'url' => '/guru/jurnal-harian',
-            ],
-            [
-                'title' => 'Data PKL Siswa Dilengkapi',
-                'desc' => 'Siswa Nurul Aminah telah melengkapi data PKL dan informasi DUDI. Silakan periksa data PKL siswa.',
-                'time' => '25 Menit yang lalu',
-                'url' => '/guru/siswa-bimbingan',
-            ],
-            [
-                'title' => 'Penilaian PKL Menunggu Verifikasi',
-                'desc' => 'Siswa Ahmad Fauzi telah mengunggah nilai dari DUDI beserta bukti penilaian. Silakan lakukan verifikasi.',
-                'time' => '25 Menit yang lalu',
-                'url' => '/guru/penilaian',
-            ],
-        ];
-
-        $students = $guru
-            ? $guru->siswas()->get()->map(function ($siswa) {
+        // Ambil notifikasi dari database
+        $notifications = $user->notifikasis()
+            ->latest()
+            ->take(3)
+            ->get()
+            ->map(function ($notification) {
                 return [
-                    'name' => $siswa->nama,
-                    'class' => $siswa->kelas,
-                    'nisn' => $siswa->nisn,
-                    'company' => '-',
+                    'title' => $notification->judul,
+                    'desc' => $notification->pesan,
+                    'time' => $notification->created_at
+                        ? $notification->created_at->diffForHumans()
+                        : '-',
+                    'url' => $notification->link ?: '#',
                 ];
-            })->toArray()
+            })
+            ->toArray();
+
+        // Ambil daftar siswa beserta data pengajuan dan perusahaan
+        $students = $guru
+            ? $guru->siswas()
+                ->with([
+                    'pengajuanPkls.perusahaan',
+                ])
+                ->get()
+                ->map(function ($siswa) {
+                    $pengajuan = $siswa->pengajuanPkls
+                        ->sortByDesc('created_at')
+                        ->first();
+
+                    return [
+                        'name' => $siswa->nama,
+                        'class' => $siswa->kelas,
+                        'nisn' => $siswa->nisn,
+                        'company' => $pengajuan?->perusahaan?->nama_perusahaan ?? '-',
+                    ];
+                })
+                ->toArray()
             : [];
 
         return view('guru.dashboard', compact(
