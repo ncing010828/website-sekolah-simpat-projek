@@ -18,6 +18,7 @@ use App\Http\Controllers\Siswa\PerusahaanController as SiswaPerusahaanController
 use App\Http\Controllers\Siswa\PengajuanPerusahaanController as SiswaPengajuanPerusahaanController;
 use App\Http\Controllers\Siswa\PengajuanPklController;
 use App\Http\Controllers\Siswa\JurnalHarianController;
+use App\Http\Controllers\Siswa\PresensiController;
 
 
 // ==============================
@@ -226,5 +227,18 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/siswa/jurnal-harian/{jurnal}', [JurnalHarianController::class, 'update'])
         ->name('siswa.jurnal.update');
+
+    // ==============================
+    // PRESENSI PKL SISWA
+    // ==============================
+
+    Route::get('/siswa/presensi', [PresensiController::class, 'index'])
+        ->name('siswa.presensi.index');
+
+    Route::post('/siswa/presensi', [PresensiController::class, 'store'])
+        ->name('siswa.presensi.store');
+
+    Route::post('/siswa/presensi/pulang', [PresensiController::class, 'pulang'])
+        ->name('siswa.presensi.pulang');
 
 });

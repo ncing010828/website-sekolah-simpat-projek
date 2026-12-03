@@ -26,4 +26,8 @@ class PenempatanPkl extends Model
     {
         return $this->hasMany(JurnalHarian::class, 'penempatan_id');
     }
+    public function presensiPkls()
+    {
+        return $this->hasMany(PresensiPkl::class, 'penempatan_id');
+    }
 }

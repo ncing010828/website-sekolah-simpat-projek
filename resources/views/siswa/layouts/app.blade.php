@@ -152,6 +152,13 @@
             <i class="fa-solid fa-briefcase"></i> Pengajuan PKL
         </a>
 
+        {{-- Presensi PKL --}}
+        <a href="{{ route('siswa.presensi.index') }}"
+        class="{{ request()->routeIs('siswa.presensi.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Presensi PKL</span>
+        </a>
+
         {{-- Jurnal Harian --}}
 <a href="{{ route('siswa.jurnal.index') }}"
    class="{{ request()->routeIs('siswa.jurnal.*') ? 'active' : '' }}">
