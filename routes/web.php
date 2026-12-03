@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\PerusahaanController;
 use App\Http\Controllers\Admin\PengajuanPerusahaanController;
 use App\Http\Controllers\Admin\PengajuanPklController as AdminPengajuanPklController;
 use App\Http\Controllers\Admin\PresensiController as AdminPresensiController;
+use App\Http\Controllers\Admin\LaporanSiswaController;
 
 use App\Http\Controllers\Siswa\DashboardController as SiswaDashboardController;
 use App\Http\Controllers\Siswa\PerusahaanController as SiswaPerusahaanController;
@@ -152,6 +153,17 @@ Route::get('/admin/presensi', [AdminPresensiController::class, 'index'])
 
 Route::get('/admin/presensi/{id}', [AdminPresensiController::class, 'show'])
     ->name('admin.presensi.show');
+
+
+// ==============================
+// LAPORAN SISWA ADMIN
+// ==============================
+
+Route::get('/admin/laporan-siswa', [LaporanSiswaController::class, 'index'])
+    ->name('admin.laporan-siswa.index');
+
+Route::get('/admin/laporan-siswa/{id}', [LaporanSiswaController::class, 'show'])
+    ->name('admin.laporan-siswa.show');
 
 
 // ==============================

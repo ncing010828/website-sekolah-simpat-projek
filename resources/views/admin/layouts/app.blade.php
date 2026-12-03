@@ -295,10 +295,11 @@
         <div class="submenu {{ request()->routeIs('admin.presensi.*') ? 'open' : '' }}"
              id="reportSubmenu">
 
-            <a href="#">
-                <i class="fa-solid fa-file-alt"></i>
-                Laporan Siswa
-            </a>
+            <a href="{{ route('admin.laporan-siswa.index') }}"
+   class="...">
+    ...
+    Laporan Siswa
+</a>
 
             <a href="{{ route('admin.presensi.index') }}"
                class="{{ request()->routeIs('admin.presensi.*') ? 'active' : '' }}">
