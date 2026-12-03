@@ -291,23 +291,30 @@
             <i class="fa-solid fa-chevron-down report-arrow"></i>
         </button>
 
-        <!-- SUBMENU LAPORAN -->
-        <div class="submenu {{ request()->routeIs('admin.presensi.*') ? 'open' : '' }}"
-             id="reportSubmenu">
+     <!-- SUBMENU LAPORAN -->
+<div class="submenu {{ request()->routeIs('admin.presensi.*', 'admin.rekap-jurnal.*') ? 'open' : '' }}"
+     id="reportSubmenu">
 
-            <a href="{{ route('admin.laporan-siswa.index') }}"
-   class="...">
-    ...
-    Laporan Siswa
-</a>
+    <a href="{{ route('admin.laporan-siswa.index') }}"
+       class="{{ request()->routeIs('admin.laporan-siswa.*') ? 'active' : '' }}">
+        <i class="fa-solid fa-file-lines"></i>
+        Laporan Siswa
+    </a>
 
-            <a href="{{ route('admin.presensi.index') }}"
-               class="{{ request()->routeIs('admin.presensi.*') ? 'active' : '' }}">
-                <i class="fa-solid fa-calendar-check"></i>
-                Rekap Presensi PKL
-            </a>
+    <a href="{{ route('admin.presensi.index') }}"
+       class="{{ request()->routeIs('admin.presensi.*') ? 'active' : '' }}">
+        <i class="fa-solid fa-calendar-check"></i>
+        Rekap Presensi PKL
+    </a>
 
-        </div>
+    {{-- TAMBAHAN BARU --}}
+    <a href="{{ route('admin.rekap-jurnal.index') }}"
+       class="{{ request()->routeIs('admin.rekap-jurnal.*') ? 'active' : '' }}">
+        <i class="fa-solid fa-book"></i>
+        Rekap Jurnal Harian
+    </a>
+
+</div>
 
         <a href="#">
             <i class="fa-solid fa-bell"></i>

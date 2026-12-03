@@ -21,6 +21,7 @@ use App\Http\Controllers\Siswa\PengajuanPerusahaanController as SiswaPengajuanPe
 use App\Http\Controllers\Siswa\PengajuanPklController;
 use App\Http\Controllers\Siswa\JurnalHarianController;
 use App\Http\Controllers\Siswa\PresensiController;
+use App\Http\Controllers\Admin\RekapJurnalController;
 
 
 // ==============================
@@ -165,6 +166,12 @@ Route::get('/admin/laporan-siswa', [LaporanSiswaController::class, 'index'])
 Route::get('/admin/laporan-siswa/{id}', [LaporanSiswaController::class, 'show'])
     ->name('admin.laporan-siswa.show');
 
+
+    Route::get('/admin/rekap-jurnal', [RekapJurnalController::class, 'index'])
+    ->name('admin.rekap-jurnal.index');
+
+Route::get('/admin/rekap-jurnal/{id}', [RekapJurnalController::class, 'show'])
+    ->name('admin.rekap-jurnal.show');
 
 // ==============================
 // DASHBOARD GURU
