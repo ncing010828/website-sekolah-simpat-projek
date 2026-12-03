@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\PengajuanPerusahaanController;
 use App\Http\Controllers\Admin\PengajuanPklController as AdminPengajuanPklController;
 use App\Http\Controllers\Admin\PresensiController as AdminPresensiController;
 use App\Http\Controllers\Admin\LaporanSiswaController;
+use App\Http\Controllers\Admin\RekapJurnalController;
+use App\Http\Controllers\Admin\PenilaianPklController as AdminPenilaianPklController;
 
 use App\Http\Controllers\Siswa\DashboardController as SiswaDashboardController;
 use App\Http\Controllers\Siswa\PerusahaanController as SiswaPerusahaanController;
@@ -21,7 +23,7 @@ use App\Http\Controllers\Siswa\PengajuanPerusahaanController as SiswaPengajuanPe
 use App\Http\Controllers\Siswa\PengajuanPklController;
 use App\Http\Controllers\Siswa\JurnalHarianController;
 use App\Http\Controllers\Siswa\PresensiController;
-use App\Http\Controllers\Admin\RekapJurnalController;
+use App\Http\Controllers\Siswa\PenilaianPklController;
 
 
 // ==============================
@@ -167,11 +169,27 @@ Route::get('/admin/laporan-siswa/{id}', [LaporanSiswaController::class, 'show'])
     ->name('admin.laporan-siswa.show');
 
 
-    Route::get('/admin/rekap-jurnal', [RekapJurnalController::class, 'index'])
+// ==============================
+// REKAP JURNAL ADMIN
+// ==============================
+
+Route::get('/admin/rekap-jurnal', [RekapJurnalController::class, 'index'])
     ->name('admin.rekap-jurnal.index');
 
 Route::get('/admin/rekap-jurnal/{id}', [RekapJurnalController::class, 'show'])
     ->name('admin.rekap-jurnal.show');
+
+
+// ==============================
+// REKAP PENILAIAN PKL ADMIN
+// ==============================
+
+Route::get('/admin/penilaian-pkl', [AdminPenilaianPklController::class, 'index'])
+    ->name('admin.penilaian-pkl.index');
+
+Route::get('/admin/penilaian-pkl/{id}', [AdminPenilaianPklController::class, 'show'])
+    ->name('admin.penilaian-pkl.show');
+
 
 // ==============================
 // DASHBOARD GURU
@@ -183,18 +201,18 @@ Route::get('/guru/dashboard', function () {
 
 
 // ==============================
-// DASHBOARD SISWA
+// ROUTE SISWA
 // ==============================
 
 Route::middleware('auth')->group(function () {
+
+    // DASHBOARD SISWA
 
     Route::get('/siswa/dashboard', [SiswaDashboardController::class, 'index'])
         ->name('siswa.dashboard');
 
 
-    // ==============================
     // DAFTAR PERUSAHAAN MITRA
-    // ==============================
 
     Route::get('/siswa/perusahaan', [SiswaPerusahaanController::class, 'index'])
         ->name('siswa.perusahaan.index');
@@ -203,9 +221,7 @@ Route::middleware('auth')->group(function () {
         ->name('siswa.perusahaan.show');
 
 
-    // ==============================
     // PENGAJUAN PERUSAHAAN SISWA
-    // ==============================
 
     Route::get('/siswa/pengajuan-perusahaan', [SiswaPengajuanPerusahaanController::class, 'create'])
         ->name('siswa.pengajuan-perusahaan.create');
@@ -214,9 +230,7 @@ Route::middleware('auth')->group(function () {
         ->name('siswa.pengajuan-perusahaan.store');
 
 
-    // ==============================
     // PENGAJUAN PKL SISWA
-    // ==============================
 
     Route::get('/siswa/pengajuan-pkl', [PengajuanPklController::class, 'index'])
         ->name('siswa.pengajuan-pkl.index');
@@ -237,9 +251,7 @@ Route::middleware('auth')->group(function () {
         ->name('siswa.pengajuan-pkl.store');
 
 
-    // ==============================
     // JURNAL HARIAN SISWA
-    // ==============================
 
     Route::get('/siswa/jurnal-harian', [JurnalHarianController::class, 'index'])
         ->name('siswa.jurnal.index');
@@ -260,9 +272,7 @@ Route::middleware('auth')->group(function () {
         ->name('siswa.jurnal.update');
 
 
-    // ==============================
     // PRESENSI PKL SISWA
-    // ==============================
 
     Route::get('/siswa/presensi', [PresensiController::class, 'index'])
         ->name('siswa.presensi.index');
@@ -272,5 +282,14 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/siswa/presensi/pulang', [PresensiController::class, 'pulang'])
         ->name('siswa.presensi.pulang');
+
+
+    // PENILAIAN PKL SISWA
+
+    Route::get('/siswa/penilaian-pkl', [PenilaianPklController::class, 'index'])
+        ->name('siswa.penilaian.index');
+
+    Route::post('/siswa/penilaian-pkl', [PenilaianPklController::class, 'store'])
+        ->name('siswa.penilaian.store');
 
 });

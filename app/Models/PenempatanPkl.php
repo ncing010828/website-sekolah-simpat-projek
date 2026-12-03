@@ -30,4 +30,9 @@ class PenempatanPkl extends Model
     {
         return $this->hasMany(PresensiPkl::class, 'penempatan_id');
     }
+
+    public function penilaian()
+    {
+        return $this->hasOne(PenilaianPkl::class, 'penempatan_id');
+    }
 }

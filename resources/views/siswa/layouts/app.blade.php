@@ -172,9 +172,10 @@
         </a>
 
         {{-- Penilaian --}}
-        <a href="#">
-            <i class="fa-solid fa-star"></i> Penilaian
-        </a>
+<a href="{{ route('siswa.penilaian.index') }}"
+   class="{{ request()->routeIs('siswa.penilaian.*') ? 'active' : '' }}">
+    <i class="fa-solid fa-star"></i> Penilaian
+</a>
 
         <div class="menu-label">LAINNYA</div>
 

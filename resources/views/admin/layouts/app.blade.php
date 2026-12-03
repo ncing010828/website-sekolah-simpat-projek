@@ -306,6 +306,11 @@
         <i class="fa-solid fa-calendar-check"></i>
         Rekap Presensi PKL
     </a>
+    <a href="{{ route('admin.penilaian-pkl.index') }}"
+   class="{{ request()->routeIs('admin.penilaian-pkl.*') ? 'active' : '' }}">
+    <i class="fa-solid fa-star"></i>
+    <span>Rekap Penilaian PKL</span>
+</a>
 
     {{-- TAMBAHAN BARU --}}
     <a href="{{ route('admin.rekap-jurnal.index') }}"
